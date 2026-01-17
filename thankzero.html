@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Zero Lifestyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #00ffcc;
+            --text-main: #ffffff;
+            --text-dim: #71717a;
+            --transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .thank-you-card {
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        /* --- SVG Checkmark --- */
+        .checkmark-svg {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 40px;
+            display: block;
+        }
+
+        .path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 2.5s ease-in-out forwards;
+            stroke: var(--accent);
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* --- Text Styling --- */
+        .thank-you-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            line-height: 1;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(to bottom, #fff, #444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .confirmation-msg {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .order-id {
+            display: inline-block;
+            background: rgba(0, 255, 204, 0.1);
+            color: var(--accent);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .sub-text {
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInMove 0.8s forwards;
+        }
+
+        @keyframes fadeInMove {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+        .delay-3 { animation-delay: 0.9s; }
+        .delay-4 { animation-delay: 1.2s; }
+
+        /* --- Button --- */
+        .btn-home {
+            display: inline-block;
+            padding: 18px 40px;
+            background: var(--text-main);
+            color: #000;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .btn-home:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 255, 204, 0.2);
+        }
+
+        /* Ambient Glow */
+        .glow {
+            position: absolute;
+            width: 300px; height: 300px;
+            background: var(--accent);
+            filter: blur(150px);
+            opacity: 0.08;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <div class="thank-you-card">
+        <svg class="checkmark-svg fade-in" viewBox="0 0 52 52">
+            <circle class="path" cx="26" cy="26" r="25" fill="none" stroke-width="2"/>
+            <path class="path" fill="none" stroke-width="3" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+
+        <h1 class="thank-you-text fade-in delay-1">THANK YOU</h1>
+        <p class="confirmation-msg fade-in delay-2">Your order is on its way!</p>
+        
+        <div class="order-id fade-in delay-2">Order #ZERO-77291</div>
+        
+        <p class="sub-text fade-in delay-3">
+            We've received your order and our team is already preparing it for shipment. 
+            Check your email for a detailed summary and tracking information.
+        </p>
+
+        <a href="C:\Users\JORDAN\OneDrive\Desktop\aptech work\homezero.html" class="btn-home fade-in delay-4">Back to Lifestyle</a>
+    </div>
+
+</body>
+</html>

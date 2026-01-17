@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Collections | Zero Lifestyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #000000;
+            --card-bg: #0a0a0a;
+            --accent: #00ffcc;
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- Explore Header --- */
+        .explorer-header {
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top, #111 0%, #000 100%);
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .explorer-header h1 {
+            font-family: 'Outfit';
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .pill {
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--glass);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pill.active, .pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0, 255, 204, 0.05);
+        }
+
+        /* --- Explorer Grid --- */
+        .explorer-container {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 5%;
+        }
+
+        .explorer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .explorer-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--glass);
+            transition: var(--transition);
+        }
+
+        .explorer-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        .img-box {
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+            overflow: hidden;
+        }
+
+        .img-box img {
+            width: 80%;
+            transition: var(--transition);
+        }
+
+        .explorer-card:hover .img-box img {
+            transform: scale(1.15) rotate(3deg);
+        }
+
+        /* --- Card Content --- */
+        .card-overlay {
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,1) 0%, transparent 100%);
+        }
+
+        .product-cat {
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .product-name {
+            font-family: 'Outfit';
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .explore-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-tag {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .view-btn {
+            width: 50px;
+            height: 50px;
+            background: var(--text-main);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .explorer-card:hover .view-btn {
+            background: var(--accent);
+            transform: rotate(-45deg);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 100px 5%;
+            text-align: center;
+            border-top: 1px solid var(--glass);
+            color: var(--text-dim);
+        }
+
+        @media (max-width: 768px) {
+            .explorer-grid { grid-template-columns: 1fr; }
+            .filter-pills { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="explorer-header">
+        <p style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.7rem; color: var(--accent);">Our Universe</p>
+        <h1>EXPLORE ALL.</h1>
+        <div class="filter-pills">
+            <div class="pill active">All Products</div>
+            <div class="pill">Audio</div>
+            <div class="pill">Wearables</div>
+            <div class="pill">Energy</div>
+        </div>
+    </header>
+
+    <main class="explorer-container">
+        <div class="explorer-grid">
+
+            <div class="explorer-card">
+                <div class="img-box">
+                    <img src="https://zerolifestyle.co/cdn/shop/files/01_fdba08f1-6dfb-44a1-bfe7-462b8adc9d5b.webp?v=1734678583&width=700" alt="Titan">
+                </div>
+                <div class="card-overlay">
+                    <span class="product-cat">Smart Wearables</span>
+                    <h2 class="product-name">Titan Pro Max</h2>
+                    <p class="product-desc">The pinnacle of wearable tech. Featuring an Always-On Retina display and titanium casing.</p>
+                    <div class="explore-action">
+                        <span class="price-tag">Rs. 18,500</span>
+                        <a href="#" class="view-btn"><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explorer-card">
+                <div class="img-box">
+                    <img src="https://zerolifestyle.co/cdn/shop/files/Zero_Quantum_Green_01_1.webp?v=1720007567&width=700" alt="Sonic">
+                </div>
+                <div class="card-overlay">
+                    <span class="product-cat">Audio Engineering</span>
+                    <h2 class="product-name">Sonic Elite X</h2>
+                    <p class="product-desc">Pure sound, zero distraction. Advanced hybrid ANC for the audiophile in you.</p>
+                    <div class="explore-action">
+                        <span class="price-tag">Rs. 9,200</span>
+                        <a href="#" class="view-btn"><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explorer-card">
+                <div class="img-box">
+                    <img src="https://zerolifestyle.co/cdn/shop/files/Black_4_c986e7b0-a61c-41d3-a8ce-4a469882bade.webp?v=1752432598&width=700" alt="Volt">
+                </div>
+                <div class="card-overlay">
+                    <span class="product-cat">Smart Wearables</span>
+                    <h2 class="product-name">Volt Ultra 30K</h2>
+                    <p class="product-desc">1.38 Wide Display | 100+ Sports Mode.</p>
+                    <div class="explore-action">
+                        <span class="price-tag">Rs. 6,800</span>
+                        <a href="#" class="view-btn"><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ZERO LIFESTYLE. DISCOVER THE FUTURE.</p>
+    </footer>
+
+</body>
+</html>

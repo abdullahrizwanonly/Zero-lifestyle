@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lineup | Zero Lifestyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #080808;
+            --text-white: #ffffff;
+            --text-grey: #888;
+            --accent-silver: #e2e8f0;
+            --accent-teal: #00ffcc;
+            --transition-slow: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* --- Global Navigation --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            padding: 25px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo { font-family: 'Outfit'; font-size: 1.5rem; letter-spacing: 3px; text-decoration: none; color: white; }
+        .logo span { color: var(--accent-teal); }
+
+        /* --- Lineup Hero --- */
+        .lineup-hero {
+            height: 60vh;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 0 10%;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .lineup-hero h1 {
+            font-family: 'Outfit';
+            font-size: clamp(3rem, 8vw, 6rem);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 0.9;
+        }
+
+        .lineup-hero p {
+            color: var(--text-grey);
+            font-size: 1.2rem;
+            margin-top: 20px;
+            max-width: 500px;
+        }
+
+        /* --- Category Sections --- */
+        .category-strip {
+            position: relative;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition-slow);
+        }
+
+        .category-content {
+            width: 45%;
+            padding: 0 10%;
+            z-index: 2;
+        }
+
+        .category-image-wrap {
+            position: absolute;
+            right: 0; top: 0;
+            width: 55%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition-slow);
+            filter: grayscale(100%) brightness(0.7);
+        }
+
+        .category-strip:hover .category-image-wrap {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.02);
+        }
+
+        .cat-num {
+            font-family: 'Outfit';
+            font-size: 1rem;
+            color: var(--accent-teal);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .category-content h2 {
+            font-family: 'Outfit';
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .feature-list li {
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li::before {
+            content: '';
+            width: 20px; height: 1px;
+            background: var(--accent-teal);
+            margin-right: 15px;
+        }
+
+        .explore-btn {
+            padding: 15px 35px;
+            background: transparent;
+            border: 1px solid var(--text-white);
+            color: var(--text-white);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .explore-btn:hover {
+            background: var(--text-white);
+            color: #000;
+        }
+
+        /* --- Specific Category Styles --- */
+        .audio-bg { background-image: url('https://zerolifestyle.co/cdn/shop/files/Zero_Quantum_Green_01_1.webp?v=1720007567&width=700o'); }
+        .watch-bg { background-image: url('https://zerolifestyle.co/cdn/shop/files/01_fdba08f1-6dfb-44a1-bfe7-462b8adc9d5b.webp?v=1734678583&width=700'); }
+       
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #000;
+        }
+
+        @media (max-width: 900px) {
+            .category-strip { height: auto; flex-direction: column; padding: 100px 0; }
+            .category-content, .category-image-wrap { width: 100%; position: relative; }
+            .category-image-wrap { height: 400px; margin-top: 50px; }
+            .category-content h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="C:\Users\JORDAN\OneDrive\Desktop\aptech work\audiozero.html" class="logo">ZERO<span>.</span></a>
+        <div style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">
+            <a href="C:\Users\JORDAN\OneDrive\Desktop\aptech work\audiozero.html" style="color: white; text-decoration: none; margin-right: 25px;">Audio</a>
+        
+        </div>
+    </nav>
+
+    <header class="lineup-hero">
+        <p>THE COMPLETE 2026</p>
+        <h1>PRODUCT<br>LINEUP.</h1>
+        <p>A fusion of minimalist design and maximum performance across all lifestyle touchpoints.</p>
+    </header>
+
+    <section class="category-strip">
+        <div class="category-content">
+            <span class="cat-num">01 / WEARABLES</span>
+            <h2>TITAN<br>SERIES.</h2>
+            <ul class="feature-list">
+                <li>Aerospace Grade Stainless Steel</li>
+                <li>Sapphire Glass Protection</li>
+                <li>Advanced Bio-Metric Tracking</li>
+            </ul>
+            <button class="explore-btn">View Collection</button>
+        </div>
+        <div class="category-image-wrap watch-bg"></div>
+    </section>
+
+    <section class="category-strip">
+        <div class="category-content">
+            <span class="cat-num">02 / AUDIO</span>
+            <h2>SONIC<br>ENGINE.</h2>
+            <ul class="feature-list">
+                <li>Adaptive Noise Cancellation</li>
+                <li>Lossless Wireless Audio</li>
+                <li>60-Hour Total Endurance</li>
+            </ul>
+            <button class="explore-btn">Explore Sound</button>
+        </div>
+        <div class="category-image-wrap audio-bg"></div>
+    </section>
+
+    
+
+    <footer>
+        <div class="logo">ZERO<span>.</span></div>
+        <div style="text-align: right;">
+            <p style="font-size: 0.8rem; color: var(--text-grey);">Designed in London. Built for the World.</p>
+            <p style="font-size: 0.7rem; color: #444; margin-top: 10px;">&copy; 2026 ZERO LIFESTYLE INC.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio | Zero Lifestyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-obsidian: #050505;
+            --bg-card: #0c0c0c;
+            --accent-audio: #a855f7; /* Electric Purple */
+            --accent-glow: rgba(168, 85, 247, 0.3);
+            --text-white: #ffffff;
+            --text-dim: #71717a;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Nav (Sync with Home) --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo { font-family: 'Outfit', sans-serif; font-size: 1.5rem; letter-spacing: 2px; text-decoration: none; color: white; }
+        .logo span { color: var(--accent-audio); }
+
+        /* --- Audio Hero --- */
+        .audio-hero {
+            height: 90vh;
+            display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #050505 100%);
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            line-height: 0.9;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff 40%, var(--accent-audio));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animated Music Bars */
+        .visualizer-hero {
+            display: flex; gap: 6px; justify-content: center; height: 60px; margin-bottom: 30px;
+        }
+        .v-bar {
+            width: 6px; background: var(--accent-audio); border-radius: 10px;
+            animation: bounce 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes bounce { 
+            0% { height: 10px; opacity: 0.3; } 
+            100% { height: 60px; opacity: 1; } 
+        }
+
+        /* --- Feature Grid --- */
+        .audio-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1px; /* Creates a clean line grid effect */
+            background: var(--glass-border);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .feature-box {
+            background: var(--bg-obsidian);
+            padding: 60px 40px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-box:hover { background: #0a0a0a; }
+        .feature-box i { font-size: 2rem; color: var(--accent-audio); margin-bottom: 20px; }
+        .feature-box h3 { font-family: 'Outfit'; font-size: 1.5rem; margin-bottom: 10px; }
+        .feature-box p { color: var(--text-dim); font-size: 0.95rem; }
+
+        /* --- Product Catalog --- */
+        .catalog { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
+        .catalog-header { margin-bottom: 60px; }
+        .catalog-header h2 { font-family: 'Outfit'; font-size: 2.5rem; }
+
+        .audio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .audio-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .audio-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-audio);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.5);
+        }
+
+        .product-img {
+            height: 350px;
+            background: #111;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+
+        .product-img img { width: 70%; transition: var(--transition); }
+        .audio-card:hover .product-img img { transform: scale(1.1) rotate(-5deg); }
+
+        .product-details { padding: 30px; }
+        .tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-audio); font-weight: 800; }
+        .product-details h3 { font-size: 1.8rem; margin: 10px 0; font-family: 'Outfit'; }
+        
+        .price-row {
+            display: flex; justify-content: space-between; align-items: center; margin-top: 20px;
+        }
+        .price { font-size: 1.5rem; font-weight: 700; }
+        .buy-btn {
+            background: var(--text-white); color: #000;
+            border: none; padding: 12px 25px; border-radius: 50px;
+            font-weight: 700; cursor: pointer; transition: var(--transition);
+        }
+        .buy-btn:hover { background: var(--accent-audio); color: white; }
+
+        /* --- Footer --- */
+        footer { padding: 60px 5%; border-top: 1px solid var(--glass-border); text-align: center; color: var(--text-dim); }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 4rem; }
+            .audio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="C:\Users\JORDAN\OneDrive\Desktop\aptech work\homezero.html" class="logo">ZERO<span>.</span></a>
+        <div style="display: flex; gap: 20px;">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="audio-hero">
+        <div class="hero-content">
+            <div class="visualizer-hero">
+                <div class="v-bar" style="animation-delay: 0.1s"></div>
+                <div class="v-bar" style="animation-delay: 0.3s"></div>
+                <div class="v-bar" style="animation-delay: 0.2s"></div>
+                <div class="v-bar" style="animation-delay: 0.5s"></div>
+                <div class="v-bar" style="animation-delay: 0.3s"></div>
+                <div class="v-bar" style="animation-delay: 0.1s"></div>
+            </div>
+            <h1>FEEL THE<br>VIBRATION.</h1>
+            <p style="color: var(--text-dim); max-width: 600px; margin: 0 auto 30px;">Engineered with Spatial Audio and Active Noise Cancellation. Experience sound the way it was meant to be heard.</p>
+            <a href="C:\Users\JORDAN\OneDrive\Desktop\aptech work\lineupaudiozero.html"><button class="buy-btn" style="padding: 18px 45px;">Explore Audio Lineup</button></a>
+        </div>
+    </header>
+
+    <section class="audio-features">
+        <div class="feature-box">
+            <i class="fa-solid fa-wind"></i>
+            <h3>45dB ANC</h3>
+            <p>Silence the noise of the city with our advanced hybrid active noise cancellation.</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-infinity"></i>
+            <h3>Spatial Audio</h3>
+            <p>360-degree soundstage that places you at the center of your favorite concert.</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-battery-full"></i>
+            <h3>60-Hour Life</h3>
+            <p>Industry-leading battery performance to keep the rhythm going for days.</p>
+        </div>
+    </section>
+
+    <main class="catalog">
+        <div class="catalog-header">
+            <h2>The Audio Series</h2>
+            <p style="color: var(--text-dim);">Select your weapon of choice.</p>
+        </div>
+
+        <div class="audio-grid">
+            <div class="audio-card">
+                <div class="product-img">
+                    <img src="https://zerolifestyle.co/cdn/shop/files/811-white-1.webp?v=1733300591&width=700" alt="Sonic Max">
+                </div>
+                <div class="product-details">
+                    <span class="tag">Flagship</span>
+                    <h3>Sonic Max Over-Ear</h3>
+                    <p>Studio-grade performance. High-res audio certification with custom 40mm drivers.</p>
+                    <div class="price-row">
+                        <span class="price">Rs. 14,999</span>
+                        <button class="buy-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="audio-card">
+                <div class="product-img">
+                    <img src="https://zerolifestyle.co/cdn/shop/files/Arcade-900-Black-4.webp?v=1730962665&width=700" alt="Sonic Buds Pro">
+                </div>
+                <div class="product-details">
+                    <span class="tag">Wireless</span>
+                    <h3>Sonic Buds Pro</h3>
+                    <p>The perfect companion for your commute. Hybrid ANC in a pocket-sized design.</p>
+                    <div class="price-row">
+                        <span class="price">Rs. 6,500</span>
+                        <button class="buy-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="audio-card">
+                <div class="product-img">
+                    <img src="https://zerolifestyle.co/cdn/shop/files/BUDRENDER33.webp?v=1754765378&width=700" alt="Sonic Air">
+                </div>
+                <div class="product-details">
+                    <span class="tag">Sports</span>
+                    <h3>Sonic Air Lite</h3>
+                    <p>Feather-light earbuds designed to stay in place during your most intense workouts.</p>
+                    <div class="price-row">
+                        <span class="price">Rs. 3,200</span>
+                        <button class="buy-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ZERO LIFESTYLE AUDIO LABS. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</body>
+</html>

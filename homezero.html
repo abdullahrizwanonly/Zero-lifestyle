@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Lifestyle | Elevate Your Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #000000;
+            --card-bg: #0a0a0a;
+            --accent: #00ffcc; /* Neon Teal */
+            --accent-glow: rgba(0, 255, 204, 0.3);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Floating background elements for pro look */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 35px;
+            z-index: 1;
+        }
+
+        .btn-pro {
+            padding: 15px 40px;
+            background: var(--accent);
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .btn-pro:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        /* --- Product Grid --- */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            background: #111;
+        }
+
+        .product-card:hover::after {
+            border-color: var(--accent);
+            opacity: 0.5;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            filter: grayscale(20%);
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .product-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .product-card .price {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .product-card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 60px 5% 30px;
+            background: #050505;
+            border-top: 1px solid var(--glass);
+            text-align: center;
+        }
+
+        .social-icons {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h2 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ZERO<span>.</span></div>
+        <div class="nav-links">
+       
+            <a href="C:\Users\JORDAN\OneDrive\Desktop\aptech work\cellectionzero.html">Collections</a>
+         
+      
+        </div>
+        <div>
+            <a href="C:\Users\JORDAN\OneDrive\Desktop\aptech work\checkautzero.html" style="color: white;"><i class="fa-solid fa-cart-shopping"></i></a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h2>STARTS AT ZERO.</h2>
+        <p>Experience the next generation of smart wearables and high-performance tech accessories designed for the modern lifestyle.</p>
+        <a href="C:\Users\JORDAN\OneDrive\Desktop\aptech work\explorercellectionzero.html" class="btn-pro">Explore Collection</a>
+    </section>
+
+    <div class="container" id="shop">
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <img src="https://zerolifestyle.co/cdn/shop/files/01_fdba08f1-6dfb-44a1-bfe7-462b8adc9d5b.webp?v=1734678583&width=700" alt="Smart Watch">
+                <h3>Titan Pro Gen 3</h3>
+                <div class="price">Rs. 8,999</div>
+                <p>AMOLED Display | Stainless Steel Body | 14-Day Battery</p>
+                <a href="#" class="nav-links" style="display:block; color: var(--accent);">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="https://zerolifestyle.co/cdn/shop/files/black_fcaf71c1-6cde-47de-b5f7-b1044c04b2fe.webp?v=1741777839&width=700" alt="Earbuds">
+                <h3>Sonic Buds X</h3>
+                <div class="price">Rs. 4,500</div>
+                <p>Active Noise Cancellation | Spatial Audio | IPX7 Water Resistant</p>
+                <a href="#" class="nav-links" style="display:block; color: var(--accent);">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="https://zerolifestyle.co/cdn/shop/files/Black_4_c986e7b0-a61c-41d3-a8ce-4a469882bade.webp?v=1752432598&width=700" alt="Power Bank">
+                <h3>Volt Master 20K</h3>
+                <div class="price">Rs. 5,200</div>
+                <p>65W PD Fast Charging | Triple Port Output | Digital Display</p>
+                <a href="#" class="nav-links" style="display:block; color: var(--accent);">View Details</a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+        <p class="copyright">&copy; 2026 ZERO LIFESTYLE. ENGINEERED FOR PERFORMANCE.</p>
+    </footer>
+
+</body>
+</html>
